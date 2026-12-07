@@ -9,3 +9,24 @@ export type AuthUser = {
   email: string;
   roles: UserRole[];
 };
+
+export interface CsrfResponse {
+  token: string;
+  headerName: string;
+  parameterName: string;
+}
+
+export interface RegisterRequest {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+}
+
+export interface RegisterFormData extends RegisterRequest {
+  confirmPassword: string;
+}
+
+export type RegisterFormErrors = Partial<
+  Record<keyof RegisterFormData, string>
+>;
