@@ -6,7 +6,7 @@ export default function ExternalDashboard() {
 
   return (
     <main>
-      <h1>Client Dashboard</h1>
+      <h1>External Dashboard</h1>
       <p>Hello, {user?.firstName}!</p>
       <LogoutButton />
     </main>
