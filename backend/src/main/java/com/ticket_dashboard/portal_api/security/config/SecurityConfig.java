@@ -1,7 +1,9 @@
 package com.ticket_dashboard.portal_api.security.config;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
@@ -22,8 +24,13 @@ public class SecurityConfig {
 
                 // authorizeHttpRequests() defines access requirements.
                 .authorizeHttpRequests(auth -> auth
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         // allows unauthenticated users to submit login credentials.
                         .requestMatchers("/api/auth/login", "/api/auth/csrf").permitAll()
+                        .requestMatchers(
+                                HttpMethod.POST, // register only uses this method
+                                "/api/auth/register"
+                        ).permitAll() //allows both authenticated and unauthenticated users to access registration
                         // anyRequest().authenticated() continues protecting every other endpoint.
                         .anyRequest().authenticated()
                 )
